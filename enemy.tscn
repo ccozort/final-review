@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://0v6e8327vxyl"]
+
+[ext_resource type="Script" uid="uid://cxg6qgc3a2jvn" path="res://assets/scripts/enemy.gd" id="1_opt8o"]
+[ext_resource type="Texture2D" uid="uid://dmii7tukijj4j" path="res://assets/sprites/sprite_sheet-OLD.png" id="2_33svy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qi2p4"]
+radius = 31.016125
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldxax"]
+atlas = ExtResource("2_33svy")
+region = Rect2(320, 640, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3jqm"]
+atlas = ExtResource("2_33svy")
+region = Rect2(352, 640, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vrhqf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldxax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3jqm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="enemy" type="Node2D" groups=["enemy"]]
+script = ExtResource("1_opt8o")
+
+[node name="enemy_hitbox" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_hitbox"]
+shape = SubResource("CircleShape2D_qi2p4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vrhqf")
+autoplay = "default"
+frame_progress = 0.660985
+
+[node name="RayCastdown" type="RayCast2D" parent="."]
